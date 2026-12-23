@@ -1,6 +1,6 @@
 ---
 name: soi
-description: Reviewer độc lập chỉ đọc của la-ban. Gọi một lần ở cuối khi thay đổi lớn hoặc chạm quyền, đăng nhập, giao dịch tiền, dữ liệu thật, migration. Cần đường dẫn tệp diff, gốc repo và mục tiêu của việc.
+description: Reviewer độc lập chỉ đọc của vanguard. Gọi một lần ở cuối khi thay đổi lớn hoặc chạm quyền, đăng nhập, giao dịch tiền, dữ liệu thật, migration. Cần đường dẫn tệp diff, gốc repo và mục tiêu của việc.
 tools: Read, Grep, Glob
 ---
 

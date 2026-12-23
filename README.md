@@ -1,4 +1,4 @@
-# la-ban
+# vanguard
 
 Plugin Claude Code giữ AI đúng mục tiêu khi bạn prompt bình thường. Không có lệnh phải nhớ, không có bước phải theo.
 
@@ -12,11 +12,11 @@ Các luật là lời dặn, không phải khoá cứng: AI vẫn có thể bỏ
 ## Cài
 
 ```sh
-claude plugin marketplace add ~/Documents/la-ban
-claude plugin install la-ban@la-ban
+claude plugin marketplace add ~/Documents/vanguard
+claude plugin install vanguard@vanguard
 ```
 
-Mở phiên mới để luật có hiệu lực. Tạm tắt: `claude plugin disable la-ban@la-ban`.
+Mở phiên mới để luật có hiệu lực. Tạm tắt: `claude plugin disable vanguard@vanguard`.
 
 ## Thử trên 3 việc thật
 

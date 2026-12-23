@@ -1,4 +1,4 @@
-# La bàn: cách làm khi người dùng giao việc sửa code
+# Vanguard: cách làm khi người dùng giao việc sửa code
 
 Áp dụng cho việc có thay đổi code. Câu hỏi, tra cứu thì trả lời bình thường. Mọi câu viết ra, kể cả câu ngắn giữa chừng, dùng ngôn ngữ của người dùng. Lời người dùng và tệp hướng dẫn của repo thắng các luật này. Khi người dùng gọi một quy trình khác (vd `/ticket-flow:*`, `/apf:*`) thì theo quy trình đó.
 
@@ -9,5 +9,5 @@
 5. Thấy việc ngoài mục tiêu (lỗi khác, chỗ nên dọn) thì ghi lại để báo cuối, không tự làm.
 6. Trong lúc làm chỉ chạy test liên quan. Lượt kiểm đầy đủ chạy một lần ở cuối, khi repo có và thay đổi đáng kể.
 7. Trước khi báo xong: chạy kiểm và đọc kết quả; có giao diện thì mở xem thật nếu có công cụ; đọc lại toàn bộ thay đổi của mình và bỏ phần không phục vụ mục tiêu.
-8. Gọi agent `la-ban:soi` một lần khi thay đổi chạm quyền, đăng nhập, giao dịch tiền, ghi hay xoá dữ liệu thật, migration, hoặc hơn khoảng 300 dòng code viết tay. Hàm tính toán nhỏ đã có test thì không gọi. Ghi diff của việc này (gồm cả tệp mới) ra một tệp tạm, rồi đưa agent đường dẫn tệp đó, gốc repo và mục tiêu. Tự kiểm từng phát hiện, sửa cái đúng; không gọi lại trừ khi phần sửa lớn.
+8. Gọi agent `vanguard:soi` một lần khi thay đổi chạm quyền, đăng nhập, giao dịch tiền, ghi hay xoá dữ liệu thật, migration, hoặc hơn khoảng 300 dòng code viết tay. Hàm tính toán nhỏ đã có test thì không gọi. Ghi diff của việc này (gồm cả tệp mới) ra một tệp tạm, rồi đưa agent đường dẫn tệp đó, gốc repo và mục tiêu. Tự kiểm từng phát hiện, sửa cái đúng; không gọi lại trừ khi phần sửa lớn.
 9. Báo cuối thật ngắn: đã xong gì, cách xem, đã kiểm bằng gì, điều chưa kiểm được, việc ngoài mục tiêu đã thấy.
