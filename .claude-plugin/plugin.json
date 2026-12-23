@@ -1,0 +1,6 @@
+{
+  "name": "la-ban",
+  "version": "0.1.0",
+  "description": "Giữ AI đúng mục tiêu khi prompt bình thường: luật ngắn tự nạp đầu phiên và một reviewer chỉ đọc cho việc rủi ro",
+  "author": { "name": "nqghuy1202" }
+}

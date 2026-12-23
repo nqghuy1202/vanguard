@@ -1,0 +1,8 @@
+{
+  "name": "la-ban",
+  "owner": { "name": "nqghuy1202" },
+  "description": "Plugin la-ban: giữ AI đúng mục tiêu khi prompt bình thường",
+  "plugins": [
+    { "name": "la-ban", "source": "./", "description": "Giữ AI đúng mục tiêu khi prompt bình thường, không cần theo quy trình" }
+  ]
+}
