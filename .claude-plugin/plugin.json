@@ -1,6 +1,6 @@
 {
   "name": "vanguard",
-  "version": "0.1.0",
-  "description": "Giữ AI đúng mục tiêu khi prompt bình thường: luật ngắn tự nạp đầu phiên và một reviewer chỉ đọc cho việc rủi ro",
+  "version": "0.2.0",
+  "description": "Hỏi cho rõ, chốt mục tiêu rồi làm: luật ngắn tự nạp đầu phiên, năm skill nạp khi cần và một reviewer chỉ đọc cho việc rủi ro",
   "author": { "name": "nqghuy1202" }
 }

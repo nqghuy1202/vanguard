@@ -1,8 +1,8 @@
 {
   "name": "vanguard",
   "owner": { "name": "nqghuy1202" },
-  "description": "Plugin vanguard: giữ AI đúng mục tiêu khi prompt bình thường",
+  "description": "Plugin vanguard: hỏi cho rõ, chốt mục tiêu rồi làm",
   "plugins": [
-    { "name": "vanguard", "source": "./", "description": "Giữ AI đúng mục tiêu khi prompt bình thường, không cần theo quy trình" }
+    { "name": "vanguard", "source": "./", "description": "Hỏi cho rõ, chốt mục tiêu rồi làm khi prompt bình thường" }
   ]
 }

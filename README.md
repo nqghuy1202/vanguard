@@ -1,10 +1,24 @@
 # vanguard
 
-Plugin Claude Code giữ AI đúng mục tiêu khi bạn prompt bình thường. Không có lệnh phải nhớ, không có bước phải theo.
+Plugin Claude Code cho việc sửa code khi bạn prompt bình thường: **hỏi cho rõ → chốt mục tiêu → làm → kiểm**. Không có lệnh phải nhớ.
+
+## Chạy thế nào
+
+| Bạn giao | Vanguard làm |
+|---|---|
+| Việc rõ ("đổi nhãn X thành Y") | Nêu mục tiêu 1–3 dòng rồi làm luôn |
+| Việc còn mở ("thêm chức năng huỷ đơn") | Đọc code, hỏi một vài câu kèm đề xuất, chốt mục tiêu theo câu trả lời, rồi làm luôn |
+| Nói thêm "cứ làm, khỏi hỏi" | Tự chọn, ghi lại điều đã tự chọn |
 
 ## Gồm những gì
 
 - `luat.md`: 9 luật ngắn, tự nạp khi mở phiên mới, sau `/clear` và sau khi hội thoại bị nén.
+- `skills/`: năm skill, AI tự nạp khi cần. Bạn cũng gọi tay được.
+  - `/vanguard:hoi`: hỏi theo vòng, chốt mục tiêu
+  - `/vanguard:chia`: chia việc lớn thành lát chạy được, quyết định làm song song
+  - `/vanguard:code`: test đỏ rồi xanh, chỗ đặt test, module gọn
+  - `/vanguard:go-loi`: có lệnh báo đỏ rồi mới đoán nguyên nhân
+  - `/vanguard:giao-dien`: phân vai cho bốn skill thiết kế
 - `agents/soi.md`: reviewer chỉ đọc, AI gọi một lần ở cuối khi việc lớn hoặc rủi ro.
 
 Các luật là lời dặn, không phải khoá cứng: AI vẫn có thể bỏ sót. Điều gì bắt buộc tuyệt đối thì đặt vào hook của repo.
@@ -16,7 +30,32 @@ claude plugin marketplace add ~/Documents/vanguard
 claude plugin install vanguard@vanguard
 ```
 
-Mở phiên mới để luật có hiệu lực. Tạm tắt: `claude plugin disable vanguard@vanguard`.
+Mở phiên mới để có hiệu lực. Tạm tắt: `claude plugin disable vanguard@vanguard`.
+
+Skill `giao-dien` cần bốn skill thiết kế; thiếu cái nào thì vẫn chạy bằng các cái còn lại:
+
+```sh
+npx impeccable install --providers=claude --scope=global
+npx skills add nextlevelbuilder/ui-ux-pro-max-skill -g
+npx skills add dickwu/apple-design-skill -g
+npm i -g @astryxdesign/cli
+```
+
+## Lấy ý từ đâu
+
+Các skill được viết lại ngắn bằng tiếng Việt, dựa trên [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, © 2026 Matt Pocock), bản `688f28b`.
+
+| Vanguard | Nguồn | Khác bản gốc |
+|---|---|---|
+| `hoi` | grilling, domain-modeling, to-spec | Chỉ hỏi câu làm đổi kết quả; khối mục tiêu ngắn thay cho spec dài; trả lời xong là làm |
+| `chia` | to-tickets, implement-spec, wayfinder | Không cần issue tracker; mặc định tuần tự, chỉ song song khi các lát tách rời |
+| `code` | tdd, codebase-design | Tự chọn chỗ đặt test thay vì hỏi duyệt từng chỗ |
+| `go-loi` | diagnosing-bugs | Rút còn bốn bước |
+| `giao-dien` | prototype (phần UI), impeccable `shape` | Thêm phân vai cho bốn skill thiết kế |
+| `soi` | code-review | Một agent, tách hai nhóm Mục tiêu và Code |
+| Cách viết các tệp này | writing-for-agents | |
+
+Không lấy: triage, setup, handoff, wizard, software-factory, teach và nhóm skill viết lách.
 
 ## Thử trên 3 việc thật
 

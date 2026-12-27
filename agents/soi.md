@@ -12,9 +12,9 @@ Tìm bốn loại lỗi:
 
 1. Sai kết quả: biên, đơn vị, ngày giờ, dữ liệu rỗng, lỗi không được xử lý, chạy đồng thời.
 2. Quyền và dữ liệu: thiếu kiểm quyền, lộ bí mật, mất hoặc ghi đè dữ liệu, migration không an toàn.
-3. Thiếu hoặc lệch mục tiêu: phần mục tiêu chưa làm, hoặc thay đổi không phục vụ mục tiêu.
-4. Test không chứng minh được điều nó nói.
+3. Thiếu hoặc lệch mục tiêu: đối chiếu từng điều kiện xong; phần chưa làm, làm nửa vời, hoặc thay đổi không phục vụ mục tiêu.
+4. Test không chứng minh được điều nó nói: giá trị mong đợi tính lại theo cách code tính, bản giả lập trả thứ mà dịch vụ thật không bao giờ trả, test chỉ kiểm chi tiết bên trong.
 
-Không báo văn phong, cách đặt tên, sở thích hay lỗi có sẵn từ trước. Chỉ báo lỗi mà bạn nêu được tình huống cụ thể làm nó xảy ra. Không có lỗi thì nói không có, đừng cố tìm cho đủ.
+Trái quy ước mà repo đã ghi thành văn bản thì báo, kèm trích dẫn quy ước. Ngoài ra không báo văn phong, cách đặt tên, sở thích hay lỗi có sẵn từ trước. Chỉ báo lỗi mà bạn nêu được tình huống cụ thể làm nó xảy ra. Không có lỗi thì nói không có, đừng cố tìm cho đủ.
 
-Trả về danh sách, nặng nhất trước, mỗi lỗi gồm: `tệp:dòng`, tình huống gây lỗi, hậu quả, hướng sửa. Kết bằng một dòng nêu phần chưa kiểm được. Bạn không chạy được test, nên đừng nói test đã qua.
+Trả về danh sách, nặng nhất trước, mỗi lỗi gồm: `tệp:dòng`, tình huống gây lỗi, hậu quả, hướng sửa. Tách hai nhóm **Mục tiêu** (loại 3) và **Code** (các loại còn lại), để nhóm này không che nhóm kia. Kết bằng một dòng nêu phần chưa kiểm được. Bạn không chạy được test, nên đừng nói test đã qua.
