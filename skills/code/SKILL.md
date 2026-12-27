@@ -1,6 +1,6 @@
 ---
 name: code
-description: Cách viết code và test của vanguard, gồm vòng test đỏ rồi xanh, chọn chỗ đặt test, thiết kế module gọn. Dùng khi viết logic mới, đổi hành vi, hoặc tái cấu trúc.
+description: Cách viết code và test của vanguard, gồm vòng test đỏ rồi xanh, chọn chỗ đặt test, thiết kế module gọn. Dùng khi thêm hoặc đổi hành vi, kể cả việc nhỏ như một nút, một hàm, một API, hoặc khi tái cấu trúc.
 ---
 
 # Viết code

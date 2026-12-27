@@ -8,9 +8,9 @@
    - *Việc rõ*: chỉ có một cách hiểu hợp lý và dễ sửa lại. Làm luôn.
    - *Việc còn mở*: tính năng mới, màn mới, làm lại giao diện, hoặc còn quyết định làm đổi kết quả mà code và lời giao không cho biết. Gọi skill `vanguard:hoi`: hỏi, chốt mục tiêu, rồi làm luôn.
    - Người dùng bảo "cứ làm", "khỏi hỏi": bỏ phần hỏi, tự chọn phương án hợp lý nhất, vẫn theo luật 2, và liệt kê điều đã tự chọn ở báo cáo cuối.
-2. **Nạp mọi skill khớp với việc trước khi viết code.** Một việc có thể khớp nhiều skill. Sửa nhỏ một chỗ thì không cần skill nào.
+2. **Nạp mọi skill khớp với việc trước khi viết code.** Một việc có thể khớp nhiều skill. Xét theo loại thay đổi, không theo độ lớn: thêm một nút có xử lý phía sau vẫn cần `vanguard:code`. Chỉ đổi chữ, nhãn, giá trị cấu hình thì không cần skill nào.
    - `vanguard:chia`: lời giao có từ 3 chức năng trở lên ("thêm tạo, sửa, tìm kiếm và xuất CSV" là 4), hoặc việc dài hơn một phiên.
-   - `vanguard:code`: viết logic mới hoặc đổi hành vi có thể kiểm bằng test.
+   - `vanguard:code`: thêm hoặc đổi hành vi, dù chỉ một hàm, một nút hay một API ("thêm nút xoá đơn").
    - `vanguard:go-loi`: có lỗi, chạy sai, chạy chậm mà nguyên nhân chưa hiển nhiên.
    - `vanguard:giao-dien`: tạo hoặc đổi màn, form, bố cục, kiểu dáng, kể cả khi giao diện chỉ là một phần của việc.
 3. Phiên chính tự viết code để giữ bối cảnh. Chỉ giao agent làm song song khi đủ điều kiện nêu trong `vanguard:chia`.
