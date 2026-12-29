@@ -17,7 +17,7 @@ Plugin Claude Code cho việc sửa code khi bạn prompt bình thường: **h�
 - `hooks/gon.sh`: lệnh bọc cho test, build, lint. Ghi toàn bộ đầu ra vào tệp log, chỉ in 5 dòng cuối khi xanh, còn khi đỏ thì in tối đa 20 dòng có lỗi và 30 dòng cuối, giữ nguyên mã thoát. AI được dặn dùng nó để đầu ra công cụ không làm đầy hội thoại. Bạn cũng chạy tay được: `sh hooks/gon.sh npm test`.
 - `skills/`: năm skill, AI tự nạp khi cần. Bạn cũng gọi tay được.
   - `/vanguard:hoi`: hỏi theo vòng, chốt mục tiêu
-  - `/vanguard:chia`: chia việc lớn thành lát chạy được, quyết định làm song song
+  - `/vanguard:chia`: chia việc lớn thành lát chạy được, quyết định làm song song, mỗi phiên một lát: xong lát thì cập nhật tệp trạng thái và sang phiên sạch
   - `/vanguard:code`: test đỏ rồi xanh, chỗ đặt test, module gọn
   - `/vanguard:go-loi`: có lệnh báo đỏ rồi mới đoán nguyên nhân
   - `/vanguard:giao-dien`: phân vai cho bốn skill thiết kế

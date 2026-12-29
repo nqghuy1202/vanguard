@@ -29,8 +29,17 @@ Lời giao cho mỗi agent gồm: mục tiêu của lát, điều kiện xong, t
 
 Chạy chung một cây làm việc khi các tệp tách rời. Dùng worktree riêng khi repo đã quen làm vậy hoặc người dùng cho commit, vì worktree không thấy thay đổi chưa commit. Trong lúc agent chạy, phiên chính làm lát khác, không làm lại lát đã giao. Nhận về thì tự đọc diff và chạy test liên quan, từng lát một.
 
-## Việc dài hơn một phiên
+## Một phiên một lát
 
-Lưu khối mục tiêu và bảng lát vào nơi repo vẫn để kế hoạch; chưa có thì `.scratch/<tên-việc>/ke-hoach.md`. Sau mỗi lát, cập nhật trạng thái, quyết định mới và lý do, để phiên sau đọc một tệp là làm tiếp được. Phần chưa đủ rõ để chia thì ghi vào mục "Chưa rõ", đừng đoán.
+Hội thoại càng dài thì càng dễ bị nén và càng dễ lệch mục tiêu, nên trạng thái của việc nằm trong tệp, không nằm trong hội thoại.
 
-Nên dừng hay sang phiên mới ở ranh giới giữa hai lát, không ở giữa lát.
+Ghi bảng lát vào `.vanguard/viec.md` (luật 4), mỗi lát một dòng trong mục `Đã xong` hoặc `Bước kế tiếp`: tên lát, làm được gì, kiểm bằng gì. Phần chưa đủ rõ để chia thì ghi vào mục "Chưa rõ", đừng đoán.
+
+Ở ranh giới giữa hai lát, làm đủ bốn việc theo thứ tự:
+
+1. Chạy test liên quan của lát vừa xong và báo một dòng cách xem.
+2. Cập nhật tệp: chuyển lát sang `Đã xong`, ghi quyết định mới kèm lý do vào `Đã chốt`, ghi lát kế tiếp vào `Bước kế tiếp` đủ rõ để một phiên chưa biết gì đọc là làm được.
+3. Đề nghị người dùng commit lát vừa xong. Không tự commit.
+4. Phiên đã làm xong từ hai lát, hoặc một lát phải đọc và sửa nhiều tệp, thì dừng ở đây: báo ngắn và đề nghị người dùng gõ `/clear` rồi nhắn "làm tiếp". Lát nhỏ thì làm tiếp luôn.
+
+Không dừng và không đề nghị `/clear` ở giữa lát. Xong lát cuối thì xoá tệp.

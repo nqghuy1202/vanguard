@@ -1,6 +1,6 @@
 {
   "name": "vanguard",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Hỏi cho rõ, chốt mục tiêu rồi làm: luật ngắn tự nạp đầu phiên, năm skill nạp khi cần và một reviewer chỉ đọc cho việc rủi ro",
   "author": { "name": "nqghuy1202" }
 }
