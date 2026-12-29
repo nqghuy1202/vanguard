@@ -14,6 +14,7 @@ Plugin Claude Code cho việc sửa code khi bạn prompt bình thường: **h�
 
 - `luat.md`: 9 luật ngắn, tự nạp khi mở phiên mới, sau `/clear` và sau khi hội thoại bị nén.
 - `hooks/nap.sh`: nạp `luat.md`, rồi nạp lại việc đang làm dở nếu repo có `.vanguard/viec.md` (mục tiêu, xong khi, điều đã chốt, phần đã xong, bước kế tiếp). AI tự ghi tệp này cho việc dài. Nhờ vậy khi hội thoại đầy, bạn gõ `/clear` và AI làm tiếp từ tệp, không cần chờ nén. Tệp chỉ nạp tối đa 4000 byte.
+- `hooks/gon.sh`: lệnh bọc cho test, build, lint. Ghi toàn bộ đầu ra vào tệp log, chỉ in 5 dòng cuối khi xanh, còn khi đỏ thì in tối đa 20 dòng có lỗi và 30 dòng cuối, giữ nguyên mã thoát. AI được dặn dùng nó để đầu ra công cụ không làm đầy hội thoại. Bạn cũng chạy tay được: `sh hooks/gon.sh npm test`.
 - `skills/`: năm skill, AI tự nạp khi cần. Bạn cũng gọi tay được.
   - `/vanguard:hoi`: hỏi theo vòng, chốt mục tiêu
   - `/vanguard:chia`: chia việc lớn thành lát chạy được, quyết định làm song song

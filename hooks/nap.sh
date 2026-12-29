@@ -4,6 +4,7 @@
 
 goc=$(dirname "$0")/..
 cat "$goc/luat.md"
+printf '\nLệnh `gon` của luật 6 trong phiên này: `sh "%s/hooks/gon.sh" <lệnh>`\n' "$(cd "$goc" && pwd)"
 
 viec="${CLAUDE_PROJECT_DIR:-.}/.vanguard/viec.md"
 [ -f "$viec" ] || exit 0

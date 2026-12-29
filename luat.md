@@ -19,6 +19,8 @@
    - Tệp này tự nạp lại khi mở phiên, sau `/clear` và sau khi hội thoại bị nén. Hội thoại đã dài mà việc còn nhiều thì cập nhật tệp rồi đề nghị người dùng gõ `/clear` để làm tiếp, thay vì chờ nén.
 5. Thấy việc ngoài mục tiêu (lỗi khác, chỗ nên dọn) thì ghi lại để báo cuối, không tự làm.
 6. Trong lúc làm chỉ chạy test liên quan. Lượt kiểm đầy đủ chạy một lần ở cuối, khi repo có và thay đổi đáng kể.
+   - **Giữ context gọn.** Lệnh in nhiều (test, build, lint, cài gói) chạy qua `gon` (đường dẫn ghi ở cuối các luật này): nó ghi toàn bộ đầu ra vào tệp log và chỉ in vài dòng cuối. Cần chi tiết thì grep tệp log, không chạy lại lệnh.
+   - Đọc code: grep trước rồi đọc đúng đoạn cần, không đọc cả tệp dài. Tìm rộng qua nhiều tệp thì giao agent tìm kiếm và chỉ nhận kết luận.
 7. Trước khi báo xong: đối chiếu từng điều kiện xong với kết quả chạy thật; có giao diện thì mở xem thật nếu có công cụ; đọc lại toàn bộ thay đổi của mình và bỏ phần không phục vụ mục tiêu.
 8. Gọi agent `vanguard:soi` một lần khi thay đổi chạm quyền, đăng nhập, giao dịch tiền, ghi hay xoá dữ liệu thật, migration, hoặc hơn khoảng 300 dòng code viết tay. Hàm tính toán nhỏ đã có test thì không gọi. Ghi diff của việc này (gồm cả tệp mới) ra một tệp tạm, rồi đưa agent đường dẫn tệp đó, gốc repo và mục tiêu đã chốt. Tự kiểm từng phát hiện, sửa cái đúng; không gọi lại trừ khi phần sửa lớn.
 9. Báo cuối thật ngắn: mục tiêu đạt hay chưa theo từng điều kiện xong, cách xem, đã kiểm bằng gì, điều đã tự chọn, điều chưa kiểm được, việc ngoài mục tiêu đã thấy.
