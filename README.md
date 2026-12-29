@@ -41,6 +41,8 @@ npx skills add dickwu/apple-design-skill -g
 npm i -g @astryxdesign/cli
 ```
 
+Trong repo dùng [ai-simple](https://github.com/Long-Forfun/ai-simple-framework-for-coding), `giao-dien` nhường quyền cho skill `ui-design-logic` của ai-simple: design-spec và cổng kiểm của ai-simple thắng, bốn skill trên chỉ được dùng cho màn landing (`marketing-public`), không dùng cho màn sản phẩm.
+
 ## Lấy ý từ đâu
 
 Các skill được viết lại ngắn bằng tiếng Việt, dựa trên [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, © 2026 Matt Pocock), bản `688f28b`.

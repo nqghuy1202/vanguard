@@ -1,6 +1,6 @@
 ---
 name: giao-dien
-description: Điều phối impeccable, ui-ux-pro-max, apple-design và astryx khi thiết kế hoặc sửa giao diện. Dùng khi tạo màn mới, làm lại màn cũ, chỉnh bố cục, màu, chữ, chuyển động, hoặc bản điện thoại.
+description: Điều phối impeccable, ui-ux-pro-max, apple-design và astryx khi thiết kế hoặc sửa giao diện. Dùng khi tạo màn mới, làm lại màn cũ, chỉnh bố cục, màu, chữ, chuyển động, hoặc bản điện thoại. Repo dùng ai-simple thì nhường quyền cho ui-design-logic.
 ---
 
 # Giao diện
@@ -15,6 +15,21 @@ Bốn skill thiết kế có chỗ chỉ dẫn ngược nhau, nên mỗi cái gi
 | Chuẩn chạm, điều hướng, chữ, chuyển động | `apple-design` | điện thoại, máy tính bảng, app iOS/macOS, hoặc người dùng muốn kiểu Apple |
 
 Repo đang dùng thư viện khác thì giữ thư viện đó, không thêm astryx. Skill nào không có trong phiên thì báo một dòng, làm tiếp bằng các skill còn lại; cách cài nằm trong README của vanguard.
+
+Repo dùng ai-simple thì đọc mục ngay dưới trước; các mục sau chỉ áp dụng trong phạm vi mục đó cho phép.
+
+## Repo dùng ai-simple
+
+Nhận biết: `.githooks/pre-commit` có dòng `ai-simple-version`, hoặc có `docs/app-map/*design-spec*.md`. Ở repo đó skill `ui-design-logic` dẫn việc thay cho impeccable, và thứ tự thắng là: lời người dùng, design-spec (cả mục Sổ đã chốt) và giao diện đang có, luật của `ui-design-logic`, rồi mới tới bốn skill ở bảng trên.
+
+1. **Nạp `ui-design-logic` trước** và đi theo pipeline của nó. Việc là lỗi trên app đang chạy thì nạp `ui-ux-triage`. Không thấy hai skill này trong phiên thì báo một dòng và đọc `SKILL.md` trong thư mục skill: `.claude/skills/ui-design-logic/` của repo, không có thì `~/.claude/skills/ui-design-logic/`.
+2. **Xem cột Type của màn** trong screen map của design-spec; không khai thì coi là `product`.
+   - `product`, `read`: không nạp skill nào ở bảng trên, kể cả khi người dùng nói "làm cho đẹp". Dựng và soát bằng `ui-design-logic`.
+   - `marketing-public`: `ui-design-logic` quyết có màn nào, mỗi màn chứa gì; bốn skill ở bảng trên chỉ lo phần nhìn, theo đúng vai. Xong thì ghi mục "Ngôn ngữ hình" của màn đó vào design-spec, kèm commit của skill ngoài đã dùng.
+3. **Skill ngoài chỉ gợi ý.** Chúng không đặt bộ token riêng, không hỏi lại điều ba-spec hay design-spec đã trả lời. Đổi token chung của app phải hỏi người dùng trước.
+4. **Không cài hay cập nhật skill ngoài** khi người dùng chưa cho phép đúng lần đó. Chạy impeccable thì đặt `IMPECCABLE_NO_TELEMETRY=1` và không bật chế độ auto.
+5. **Giữ các điểm dừng của ai-simple.** Chưa có design-spec thì chưa viết code giao diện. Việc có giao diện phải có bản xin duyệt HTML được chủ duyệt rồi mới dựng. Commit bị hook chặn thì sửa cho qua, không dùng `--no-verify`.
+6. **Kiểm theo ai-simple** thay cho mục Kiểm bên dưới: chụp ở 1440, 768, 375 và soi thêm 320; chạy `design-verify.sh` trong thư mục skill đó. Bước kiểm cuối của impeccable chỉ chạy cho màn `marketing-public`.
 
 ## Việc nhỏ
 
