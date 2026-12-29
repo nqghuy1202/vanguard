@@ -13,6 +13,14 @@ const { spawnSync, spawn } = require('child_process');
 const PKG_ROOT = path.join(__dirname, '..');
 const PKG = JSON.parse(fs.readFileSync(path.join(PKG_ROOT, 'package.json'), 'utf8'));
 const TPL = (name) => path.join(PKG_ROOT, 'templates', name);
+// Repo này chứa hai bộ skill trong skills/: bộ của ai-simple (init/update cài xuống project, tính vào số
+// bản sắc) và bộ của plugin vanguard (Claude Code tự nạp qua plugin — cài thêm bằng junction là trùng skill).
+// system-manifest.json liệt kê bộ vanguard; mọi thứ còn lại trong skills/ là của ai-simple.
+const aiSimpleSkills = () => {
+  const vanguard = new Set(JSON.parse(fs.readFileSync(path.join(PKG_ROOT, 'system-manifest.json'), 'utf8')).vanguardSkills || []);
+  const dir = path.join(PKG_ROOT, 'skills');
+  return fs.readdirSync(dir).filter((d) => !vanguard.has(d) && fs.statSync(path.join(dir, d)).isDirectory());
+};
 
 // ---------- helpers ----------
 function findSh() {
@@ -626,9 +634,8 @@ function cmdInit(args) {
         console.log('  OK    .gitignore += .claude/skills/ (junction không được commit)');
       }
     } catch { /* gitignore read-only: bỏ qua, doctor sẽ nhắc */ }
-    for (const s of fs.readdirSync(skillsSrc)) {
+    for (const s of aiSimpleSkills()) {
       const src = path.join(skillsSrc, s);
-      if (!fs.statSync(src).isDirectory()) continue;
       installSkillJunction(src, path.join('.claude', 'skills', s), s, { replaceStale: !!args['replace-stale-skills'] });
     }
     warnTrackedSkillPaths();
@@ -893,9 +900,8 @@ function cmdUpdate(args) {
   const skillsSrcU = path.join(PKG_ROOT, 'skills');
   if (fs.existsSync(skillsSrcU) && fs.existsSync('.claude')) {
     const needs = [];
-    for (const s of fs.readdirSync(skillsSrcU)) {
+    for (const s of aiSimpleSkills()) {
       const src = path.join(skillsSrcU, s);
-      if (!fs.statSync(src).isDirectory()) continue;
       const dst = path.join('.claude', 'skills', s);
       let st = null; try { st = fs.lstatSync(dst); } catch { /* chưa có */ }
       if (st && st.isSymbolicLink()) retargetStaleJunction(src, dst, s); // v1.40: bỏ bước `ln -sfn` tay của ADR 0026 (chỉ đổi đích liên kết cũ, không cần --i-closed-sessions)
@@ -1080,7 +1086,7 @@ async function cmdSelfTest(args = {}) { // dùng cho `npm test` của chính pac
   // SKILL.md (cho phép bản yaml ngắn hơn, cấm bản yaml nói khác).
   {
     let yOk = true;
-    for (const s of fs.readdirSync(path.join(PKG_ROOT, 'skills')).filter((d) => fs.statSync(path.join(PKG_ROOT, 'skills', d)).isDirectory())) {
+    for (const s of aiSimpleSkills()) {
       const yp = path.join(PKG_ROOT, 'skills', s, 'agents', 'openai.yaml');
       if (!fs.existsSync(yp)) { failed = true; yOk = false; console.log(`FAIL skills-yaml: skills/${s}/agents/openai.yaml không tồn tại`); continue; }
       const y = fs.readFileSync(yp, 'utf8');
@@ -1125,7 +1131,7 @@ async function cmdSelfTest(args = {}) { // dùng cho `npm test` của chính pac
     const MF = JSON.parse(fs.readFileSync(path.join(PKG_ROOT, 'system-manifest.json'), 'utf8'));
     const nPrin = fs.readdirSync(path.join(PKG_ROOT, 'methodology')).filter(f => /^\d{2}-.*\.md$/.test(f)).length;
     // Wave 3: foundation skill đã vào skills/ai-simple-product-dev/ — đếm = số thư mục skills/ (không +1 root nữa)
-    const nSkills = fs.readdirSync(path.join(PKG_ROOT, 'skills')).filter(s => fs.statSync(path.join(PKG_ROOT, 'skills', s)).isDirectory()).length;
+    const nSkills = aiSimpleSkills().length;
     if (nPrin !== MF.principles) { failed = true; idmOk = false; console.log(`FAIL identity-manifest: methodology/ có ${nPrin} nguyên tắc ≠ manifest ${MF.principles}`); }
     if (nSkills !== MF.skills) { failed = true; idmOk = false; console.log(`FAIL identity-manifest: đếm được ${nSkills} thư mục skill ≠ manifest ${MF.skills}`); }
     const idmScan = (text, rel, sink) => {

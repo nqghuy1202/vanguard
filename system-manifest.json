@@ -2,5 +2,13 @@
   "_comment": "NGUỒN DUY NHẤT của số bản sắc (Wave 2a) — đổi số ở đây PHẢI kèm đổi thực tế (số file methodology/, số skill) cùng commit; enforcer trong npm test so cả hai chiều: manifest vs thực-tế-đếm-được, và manifest vs mọi biến-thể số+danh-từ trong docs sống.",
   "principles": 15,
   "layers": 6,
-  "skills": 5
+  "skills": 5,
+  "vanguardSkills": [
+    "chia",
+    "code",
+    "giao-dien",
+    "go-loi",
+    "hoi"
+  ],
+  "_comment_vanguardSkills": "Skill của plugin vanguard nằm chung thư mục skills/. Chúng KHÔNG tính vào số bản sắc skills, không qua gate skills-yaml, và init/update không cài chúng xuống project (plugin tự nạp). Thêm skill vanguard mới thì thêm tên vào đây cùng commit, nếu không identity-manifest sẽ đỏ."
 }
