@@ -15,6 +15,8 @@
    - `vanguard:giao-dien`: tạo hoặc đổi màn, form, bố cục, kiểu dáng, kể cả khi giao diện chỉ là một phần của việc.
 3. Phiên chính tự viết code để giữ bối cảnh. Chỉ giao agent làm song song khi đủ điều kiện nêu trong `vanguard:chia`.
 4. Làm từng phần chạy được, phần người dùng xem được làm trước. Xong mỗi phần thì báo một dòng cách xem rồi làm tiếp. Sau khi chốt mục tiêu, chỉ dừng khi gặp quyết định mới làm đổi kết quả hoặc việc cần người dùng cho phép.
+   - **Việc dài hơn vài bước thì giữ tệp `.vanguard/viec.md`** ở gốc repo, dưới 40 dòng, gồm năm mục: `Mục tiêu`, `Xong khi`, `Đã chốt`, `Đã xong`, `Bước kế tiếp`. Ghi ngay khi chốt mục tiêu; xong mỗi phần hoặc có quyết định mới thì cập nhật; đạt mục tiêu thì xoá tệp. Không commit tệp này: lúc tạo, thêm dòng `.vanguard/` vào `.git/info/exclude`.
+   - Tệp này tự nạp lại khi mở phiên, sau `/clear` và sau khi hội thoại bị nén. Hội thoại đã dài mà việc còn nhiều thì cập nhật tệp rồi đề nghị người dùng gõ `/clear` để làm tiếp, thay vì chờ nén.
 5. Thấy việc ngoài mục tiêu (lỗi khác, chỗ nên dọn) thì ghi lại để báo cuối, không tự làm.
 6. Trong lúc làm chỉ chạy test liên quan. Lượt kiểm đầy đủ chạy một lần ở cuối, khi repo có và thay đổi đáng kể.
 7. Trước khi báo xong: đối chiếu từng điều kiện xong với kết quả chạy thật; có giao diện thì mở xem thật nếu có công cụ; đọc lại toàn bộ thay đổi của mình và bỏ phần không phục vụ mục tiêu.

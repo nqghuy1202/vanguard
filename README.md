@@ -13,6 +13,7 @@ Plugin Claude Code cho việc sửa code khi bạn prompt bình thường: **h�
 ## Gồm những gì
 
 - `luat.md`: 9 luật ngắn, tự nạp khi mở phiên mới, sau `/clear` và sau khi hội thoại bị nén.
+- `hooks/nap.sh`: nạp `luat.md`, rồi nạp lại việc đang làm dở nếu repo có `.vanguard/viec.md` (mục tiêu, xong khi, điều đã chốt, phần đã xong, bước kế tiếp). AI tự ghi tệp này cho việc dài. Nhờ vậy khi hội thoại đầy, bạn gõ `/clear` và AI làm tiếp từ tệp, không cần chờ nén. Tệp chỉ nạp tối đa 4000 byte.
 - `skills/`: năm skill, AI tự nạp khi cần. Bạn cũng gọi tay được.
   - `/vanguard:hoi`: hỏi theo vòng, chốt mục tiêu
   - `/vanguard:chia`: chia việc lớn thành lát chạy được, quyết định làm song song

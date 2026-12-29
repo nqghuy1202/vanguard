@@ -4,7 +4,7 @@
       {
         "matcher": "startup|clear|compact",
         "hooks": [
-          { "type": "command", "command": "cat \"${CLAUDE_PLUGIN_ROOT}/luat.md\"", "timeout": 5 }
+          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/nap.sh\"", "timeout": 5 }
         ]
       }
     ]
