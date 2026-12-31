@@ -278,7 +278,7 @@ fi
 
 # ── 3. Token budget ─────────────────────────────────────────────────────
 if [ -f CLAUDE.md ]; then
-  echo "CLAUDE.md: $(wc -c < CLAUDE.md | tr -d ' ') chars (budget $CLAUDE_MD_CHAR_BUDGET ~ 6K tokens)"
+  echo "CLAUDE.md: $(LC_ALL=C tr -d '\200-\277' < CLAUDE.md | wc -c | tr -d ' ') chars (budget $CLAUDE_MD_CHAR_BUDGET ~ 6K tokens)"
 fi
 
 # ── 4. Lint app-map: thiếu Load khi / thiếu covers ──────────────────────

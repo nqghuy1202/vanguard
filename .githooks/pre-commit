@@ -535,9 +535,22 @@ if [ "$1" = "--self-test" ]; then
   O20F=$(git commit -m focusok 2>&1); RC20F=$?
   [ "$RC20F" -eq 0 ] && echo "PASS: 1.20 — focus-visible:ring + outline-none -> khong chan oan" || { echo "FAIL: 1.20 chan oan focus hop le (exit=$RC20F)"; RC=1; }
   cd "$OPW" && rm -rf "$TA20" ) > "$PJ/13.log" 2>&1 || echo "FAIL: khoi 13 thoat som" >> "$PJ/13.log" &
+  # Budget CLAUDE.md dem KY TU, khong dem byte: chu tieng Viet co dau chiem 2-3 byte -> dem byte la chan oan.
+  ( TBG=$(mktemp -d) && cd "$TBG" && git init -q . && git config user.email t@t.t && git config user.name t || exit 1
+  mkdir -p .githooks
+  cp "$HOOK_SELF" .githooks/pre-commit && chmod +x .githooks/pre-commit && git config core.hooksPath .githooks
+  printf "%${CLAUDE_MD_CHAR_BUDGET}s" '' | sed 's/ /ế/g' > CLAUDE.md
+  git add CLAUDE.md
+  OBG=$(git commit -m vuadu 2>&1); RCBG=$?
+  [ "$RCBG" -eq 0 ] && echo "PASS: budget CLAUDE.md — tieng Viet vua du so ky tu -> khong chan oan" || { echo "FAIL: budget CLAUDE.md dem byte, chan oan tieng Viet (exit=$RCBG)"; RC=1; }
+  printf 'x' >> CLAUDE.md; git add CLAUDE.md
+  OBG2=$(git commit -m qua 2>&1); RCBG2=$?
+  if [ "$RCBG2" -ne 0 ] && echo "$OBG2" | grep -q "chars > budget"; then echo "PASS: budget CLAUDE.md — du 1 ky tu -> BLOCK"
+  else echo "FAIL: budget CLAUDE.md khong chan khi vuot (exit=$RCBG2)"; RC=1; fi
+  cd "$OPW" && rm -rf "$TBG" ) > "$PJ/14.log" 2>&1 || echo "FAIL: khoi 14 thoat som" >> "$PJ/14.log" &
   wait
   # In log THEO THỨ TỰ CỐ ĐỊNH (không theo thứ tự hoàn thành) → output ổn định, so diff được giữa các lần chạy.
-  for i in 01 02 03 04 05 06 07 08 09 10 11 12 13; do
+  for i in 01 02 03 04 05 06 07 08 09 10 11 12 13 14; do
     if [ -s "$PJ/$i.log" ]; then cat "$PJ/$i.log"
     else echo "FAIL: khoi $i khong sinh output (subshell chet im lang?)"; RC=1; fi
   done
@@ -971,7 +984,8 @@ fi
 # khi worktree khác staged. Guard cat-file: file đang bị staged-delete thì bỏ qua.
 if echo "$CHANGED" | grep -qx 'CLAUDE.md'; then
   if git cat-file -e :CLAUDE.md 2>/dev/null; then
-    SIZE=$(git show :CLAUDE.md | wc -c | tr -d ' ')
+    # Bo byte noi cua UTF-8 roi dem = so ky tu, khong phu thuoc locale cua may (wc -m thi phu thuoc).
+    SIZE=$(git show :CLAUDE.md | LC_ALL=C tr -d '\200-\277' | wc -c | tr -d ' ')
     if [ "$SIZE" -gt "$CLAUDE_MD_CHAR_BUDGET" ]; then
       echo "BLOCK: CLAUDE.md (staged) ${SIZE} chars > budget ${CLAUDE_MD_CHAR_BUDGET} (~6K tokens)."
       echo "  -> Tach bang/chi tiet ra docs/app-map/, root chi giu rule + pointer (nguyen tac 01 \"root diet\")."

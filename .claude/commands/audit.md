@@ -15,7 +15,7 @@ Với mỗi nguyên tắc, chấm 0–10 **neo vào sub-metric deterministic** (
 
 | # | Nguyên tắc | Đo bằng |
 |---|---|---|
-| 01 | Hierarchical context | `wc -c CLAUDE.md` vs budget 24000; đếm module > 5 file thiếu CLAUDE.md |
+| 01 | Hierarchical context | `LC_ALL=C tr -d '\200-\277' < CLAUDE.md \| wc -c` (số ký tự) vs budget 24000; đếm module > 5 file thiếu CLAUDE.md |
 | 02 | App-map | đếm file app-map (> 20 → cần domain hóa?); file > 1500 dòng; thiếu "Load khi"/last-updated |
 | 03 | Context routing | `.claude/commands` + `agents` tồn tại; keyword map còn khớp domain thật? |
 | 04 | Doc+Test sync | doc-lag từ `doc-health-report` (số doc SUSPECT + max lag ngày); escaped-drift: đếm dòng mới trong `docs/.escaped-drift.log` kỳ này — mỗi dòng phải đã thành pattern hook; spot-check 3 commit `re-verify(...)` gần nhất: message có ghi claims thật không (bump không claims = red flag rubber-stamp) |

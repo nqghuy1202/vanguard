@@ -678,7 +678,7 @@ async function cmdDoctor() {
   if (!isTiny && coreTraces && !fs.existsSync('.githooks/pre-commit'))
     add('HOOK MẤT nhưng repo có dấu vết core', 'FAIL', 'core.hooksPath/app-map/scripts tồn tại mà .githooks/pre-commit biến mất — hook đang KHÔNG chạy im lặng; `ai-simple init --force` hoặc `update` để cài lại');
   if (isTiny) {
-    const size = fs.statSync('CLAUDE.md').size;
+    const size = [...fs.readFileSync('CLAUDE.md', 'utf8')].length;
     add(`profile tiny (${trackedCount} file tracked)`, 'PASS', 'CLAUDE.md + risk tier — đúng thiết kế, không thiếu gì');
     add(`CLAUDE.md ${size} chars`, size <= 24000 ? 'PASS' : 'WARN', size > 24000 ? 'vượt budget — root diet (01)' : '');
     console.log('  Trigger scale-up (khi chạm → `ai-simple init` để lên core):');
@@ -740,7 +740,7 @@ async function cmdDoctor() {
   }
 
   if (fs.existsSync('CLAUDE.md')) {
-    const size = fs.statSync('CLAUDE.md').size;
+    const size = [...fs.readFileSync('CLAUDE.md', 'utf8')].length;
     add(`CLAUDE.md ${size} chars`, size <= 24000 ? 'PASS' : 'WARN', size > 24000 ? 'vượt budget ~6K tokens — root diet (nguyên tắc 01)' : '');
   } else add('CLAUDE.md', 'WARN', 'chưa có — AI session mới sẽ mù context');
 

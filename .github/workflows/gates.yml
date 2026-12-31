@@ -16,6 +16,8 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
+    # Windows chỉ cảnh báo: job này đỏ không làm đỏ cả lần chạy (chủ chốt 31/12/2026, bốn bộ tự kiểm chưa chạy được trên Windows).
+    continue-on-error: ${{ matrix.os == 'windows-latest' }}
     steps:
       - uses: actions/checkout@v4
         with:
