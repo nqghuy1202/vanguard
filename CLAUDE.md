@@ -1,7 +1,7 @@
 # CLAUDE.md — vanguard (plugin Claude Code + bộ ai-simple)
 
 > Repo này chứa HAI thứ sống chung:
-> 1. **Plugin vanguard** — thứ Claude Code nạp khi cài plugin: luật ngắn đầu phiên, năm skill làm việc, một reviewer chỉ đọc, một agent cài CI/CD, một agent quay video hướng dẫn, hook giữ mục tiêu và giữ context gọn.
+> 1. **Plugin vanguard** — thứ Claude Code nạp khi cài plugin: luật ngắn đầu phiên, năm skill làm việc, một reviewer chỉ đọc, một agent chê giao diện, một agent cài CI/CD, một agent quay video hướng dẫn, hook giữ mục tiêu và giữ context gọn.
 > 2. **Bộ ai-simple** — phương pháp + máy thực thi được gộp vào đây: 15 nguyên tắc, năm skill nghiệp vụ, CLI `ai-simple`, hook template cài xuống project tiêu thụ.
 >
 > Sản phẩm là PHƯƠNG PHÁP + MÁY THỰC THI — không phải app. Project tiêu thụ thật: <repo tiêu thụ>.
@@ -18,7 +18,8 @@ vanguard/
 ├── .claude-plugin/         plugin.json (phiên bản plugin) + marketplace.json
 ├── luat.md                 luật vanguard, hook nạp vào đầu mỗi phiên — mỗi byte ở đây là context của MỌI phiên
 ├── hooks/                  hooks.json · nap.sh (nạp luật + .vanguard/viec.md) · gon.sh (bọc lệnh in nhiều)
-├── agents/                 soi.md (reviewer chỉ đọc) · cicd.md (cài CI/CD cho dự án) · quay-huong-dan.md (quay video hướng dẫn)
+├── agents/                 soi.md (reviewer chỉ đọc) · che.md (chê giao diện) · cicd.md (cài CI/CD cho dự án) · quay-huong-dan.md (quay video hướng dẫn)
+├── che/                    chup.cjs: máy chụp ba khổ và đo màn thật cho agent che
 ├── cicd/                   mẫu mà agent cicd điền: vercel.yml, docker.yml, deploy.sh, compose.yaml
 ├── quay-huong-dan/         bộ máy mà agent quay-huong-dan chép ra thư mục làm việc: may.cjs, lop.js, doc.py, kich-ban/ mẫu
 ├── skills/                 bộ vanguard: hoi, chia, code, go-loi, giao-dien
@@ -40,10 +41,11 @@ vanguard/
 - Chỗ duy nhất phân biệt hai bộ là hàm `aiSimpleSkills()` trong `bin/ai-simple.js` — cần liệt kê skill ai-simple thì gọi nó, đừng tự `readdir`.
 
 ## Riêng phần plugin vanguard
-- Sửa `luat.md`, `hooks/`, `agents/`, `cicd/`, `quay-huong-dan/` hoặc skill vanguard → nâng `version` trong `.claude-plugin/plugin.json` cùng commit. Bản đang cài là bản sao trong cache: phải `claude plugin update vanguard@vanguard` rồi mở phiên mới mới thấy thay đổi.
+- Sửa `luat.md`, `hooks/`, `agents/`, `che/`, `cicd/`, `quay-huong-dan/` hoặc skill vanguard → nâng `version` trong `.claude-plugin/plugin.json` cùng commit. Bản đang cài là bản sao trong cache: phải `claude plugin update vanguard@vanguard` rồi mở phiên mới mới thấy thay đổi.
 - `luat.md` giữ 9 luật: thêm ý mới thì gộp vào luật cũ hoặc bỏ một luật, không thêm luật thứ 10.
 - `hooks/nap.sh` và `hooks/gon.sh` chưa có test tự động — sửa thì chạy tay các ca: có/không có `.vanguard/viec.md`, tệp quá 4000 byte, lệnh xanh, lệnh đỏ (giữ mã thoát).
 - `cicd/deploy.sh` cũng chưa có test tự động — sửa thì chạy tay với Docker: bản đầu, bản tốt, bản lỗi (phải tự về bản cũ), `lui`. Hai tệp `.yml` có chung job `kiem` và `migration`: sửa một bên thì sửa bên kia, rồi chạy actionlint.
+- `che/chup.cjs` chưa có test tự động — sửa thì chạy tay: một tệp HTML tĩnh, một trang trống, thiếu tham số, tệp không tồn tại (hai ca cuối thoát mã 2).
 - Skill vanguard viết lại ý từ nguồn ngoài (bảng nguồn ở README.md) — cùng luật "chỉ nội hoá ý tưởng" bên dưới.
 
 ## Quy tắc viết code (nguyên tắc 15)

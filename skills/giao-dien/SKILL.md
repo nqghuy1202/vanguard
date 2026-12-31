@@ -46,3 +46,5 @@ Sửa một chỗ trên màn đang có: chỉ nạp `impeccable`, theo phần s�
 ## Kiểm
 
 Mở màn thật và chụp ở khoảng 390, 768 và 1280 px, cả nền tối nếu app có. Tự nhìn ảnh: tràn chữ, lệch hàng, chỗ chạm nhỏ, tương phản, trạng thái trống và lỗi. Với màn mới, chạy bước kiểm cuối của impeccable một lần, gộp các lỗi lại sửa một lượt, chụp lại chỗ đã sửa. Không mở được màn thì nói rõ là chưa xem thật.
+
+Màn mới hoặc làm lại, sau khi đã tự kiểm: gọi agent `vanguard:che` một lần. Đưa nó địa chỉ màn, người dùng của màn, việc chính của họ và gốc repo; không đưa lý do thiết kế của mình. Tự xét từng phát hiện, sửa cái đúng từ mức nặng xuống, chụp lại. Kết luận là "Làm lại bố cục" thì sửa xong gọi chê lại đúng một lần, kèm báo cáo cũ. Phát hiện không sửa thì nêu lý do ở báo cáo cuối.
