@@ -1,0 +1,145 @@
+# CI/CD cho dự án chạy Docker trên máy chủ riêng. Push main → kiểm song song với dựng ảnh → runner trên máy chủ kéo ảnh, chạy, thử, lỗi thì lùi.
+# CHỈ dùng cho repo riêng tư: runner tự host ở repo công khai cho phép người lạ chạy lệnh trên máy chủ.
+# Công tắc: repository variable TU_DEPLOY = true. Khác true thì chỉ kiểm, không deploy.
+name: ci-cd
+
+on:
+  pull_request: {}
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      da_ap_migration:
+        description: "Đã áp migration lên CSDL thật: gõ tên tệp migration MỚI NHẤT đã áp (tên in ở job migration)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  kiem:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    concurrency:
+      group: kiem-${{ github.ref }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "__NODE__"
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+
+  # So với bản deploy thành công gần nhất: có migration mới mà chưa ai xác nhận đã áp thì dừng, bản cũ chạy tiếp.
+  migration:
+    if: github.ref == 'refs/heads/main' && vars.TU_DEPLOY == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      deployments: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Cổng migration
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DA_AP: ${{ inputs.da_ap_migration }}
+          THU_MUC_MIGRATION: "__MIGRATION__"
+        run: |
+          ds=$(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=ban-that&per_page=50" --jq '.[] | "\(.id) \(.sha)"')
+          cu=""
+          while read -r id sha; do
+            [ -n "$id" ] || continue
+            tt=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses" --jq '.[0].state // ""' < /dev/null)
+            if [ "$tt" = success ]; then cu="$sha"; break; fi
+          done <<< "$ds"
+          if [ -n "$cu" ] && git cat-file -e "$cu^{commit}" 2>/dev/null; then
+            moi=$(git diff --name-only --no-renames --diff-filter=d "$cu" HEAD -- "$THU_MUC_MIGRATION")
+          else
+            moi=$(git ls-files -- "$THU_MUC_MIGRATION")
+          fi
+          [ -n "$moi" ] || { echo "Không có migration mới."; exit 0; }
+          cuoi=$(basename "$(LC_ALL=C sort <<< "$moi" | tail -n 1)")
+          { echo "### Migration mới kể từ bản đang chạy"; awk '{ print "- " $0 }' <<< "$moi"; } | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$DA_AP" = "$cuoi" ]; then echo "Đã xác nhận áp tới $cuoi."; exit 0; fi
+          echo "::error::Áp migration lên CSDL thật trước, rồi Run workflow trên main với da_ap_migration = $cuoi"
+          exit 1
+
+  anh:
+    if: github.ref == 'refs/heads/main' && vars.TU_DEPLOY == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    concurrency:
+      group: anh-${{ github.ref }}
+      cancel-in-progress: true
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      the: ${{ steps.the.outputs.the }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: the
+        run: echo "the=${GITHUB_SHA::12}" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      # Chỉ đưa biến công khai (NEXT_PUBLIC_*, VITE_*) vào build-args. Khoá bí mật nằm ở .env trên máy chủ.
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          platforms: linux/amd64
+          push: true
+          provenance: false
+          tags: __ANH__:${{ steps.the.outputs.the }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy:
+    needs: [kiem, migration, anh]
+    if: github.ref == 'refs/heads/main' && vars.TU_DEPLOY == 'true' && github.event.repository.private
+    runs-on: [self-hosted, __NHAN_RUNNER__]
+    timeout-minutes: 20
+    environment: ban-that
+    concurrency:
+      group: deploy-ban-that
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      packages: read
+    env:
+      UNG_DUNG: "__UNG_DUNG__"
+      DUONG_KIEM: "__DUONG_KIEM__"
+      THE: ${{ needs.anh.outputs.the }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: deploy
+      - name: Đăng nhập kho ảnh bằng token tạm của job
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+      - name: Deploy
+        run: bash deploy/deploy.sh "$THE"
+      - name: Đăng xuất kho ảnh
+        if: always()
+        run: docker logout ghcr.io || true
+      - name: Tóm tắt
+        if: always()
+        run: bash deploy/deploy.sh trang-thai >> "$GITHUB_STEP_SUMMARY" || true

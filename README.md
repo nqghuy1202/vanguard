@@ -22,6 +22,8 @@ Plugin Claude Code cho việc sửa code khi bạn prompt bình thường: **h�
   - `/vanguard:go-loi`: có lệnh báo đỏ rồi mới đoán nguyên nhân
   - `/vanguard:giao-dien`: phân vai cho bốn skill thiết kế
 - `agents/soi.md`: reviewer chỉ đọc, AI gọi một lần ở cuối khi việc lớn hoặc rủi ro.
+- `agents/cicd.md`: cài CI/CD cho một thư mục dự án: push `main` là kiểm rồi lên bản thật (Vercel, Docker trên máy chủ riêng, Render). Gọi bằng câu thường: "setup CI/CD cho thư mục X". Agent chỉ viết tệp trong repo; push, đặt khoá và bật công tắc `TU_DEPLOY` chờ bạn cho phép.
+- `cicd/`: mẫu workflow, `deploy.sh` và `compose.yaml` mà agent trên điền vào dự án.
 
 Các luật là lời dặn, không phải khoá cứng: AI vẫn có thể bỏ sót. Điều gì bắt buộc tuyệt đối thì đặt vào hook của repo.
 

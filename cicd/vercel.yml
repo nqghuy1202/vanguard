@@ -1,0 +1,127 @@
+# CI/CD cho dự án chạy trên Vercel. Push main → kiểm → deploy bản chờ → thử → chuyển tên miền sang bản mới.
+# vercel.json phải tắt tự deploy nhánh main ("git": {"deploymentEnabled": {"main": false}}), nếu không Vercel deploy song song, bỏ qua kiểm.
+# Công tắc: repository variable TU_DEPLOY = true. Khác true thì chỉ kiểm, không deploy.
+name: ci-cd
+
+on:
+  pull_request: {}
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      da_ap_migration:
+        description: "Đã áp migration lên CSDL thật: gõ tên tệp migration MỚI NHẤT đã áp (tên in ở job migration)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  kiem:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    concurrency:
+      group: kiem-${{ github.ref }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "__NODE__"
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+
+  # So với bản deploy thành công gần nhất: có migration mới mà chưa ai xác nhận đã áp thì dừng, bản cũ chạy tiếp.
+  migration:
+    if: github.ref == 'refs/heads/main' && vars.TU_DEPLOY == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      deployments: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Cổng migration
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DA_AP: ${{ inputs.da_ap_migration }}
+          THU_MUC_MIGRATION: "__MIGRATION__"
+        run: |
+          ds=$(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=ban-that&per_page=50" --jq '.[] | "\(.id) \(.sha)"')
+          cu=""
+          while read -r id sha; do
+            [ -n "$id" ] || continue
+            tt=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses" --jq '.[0].state // ""' < /dev/null)
+            if [ "$tt" = success ]; then cu="$sha"; break; fi
+          done <<< "$ds"
+          if [ -n "$cu" ] && git cat-file -e "$cu^{commit}" 2>/dev/null; then
+            moi=$(git diff --name-only --no-renames --diff-filter=d "$cu" HEAD -- "$THU_MUC_MIGRATION")
+          else
+            moi=$(git ls-files -- "$THU_MUC_MIGRATION")
+          fi
+          [ -n "$moi" ] || { echo "Không có migration mới."; exit 0; }
+          cuoi=$(basename "$(LC_ALL=C sort <<< "$moi" | tail -n 1)")
+          { echo "### Migration mới kể từ bản đang chạy"; awk '{ print "- " $0 }' <<< "$moi"; } | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$DA_AP" = "$cuoi" ]; then echo "Đã xác nhận áp tới $cuoi."; exit 0; fi
+          echo "::error::Áp migration lên CSDL thật trước, rồi Run workflow trên main với da_ap_migration = $cuoi"
+          exit 1
+
+  deploy:
+    needs: [kiem, migration]
+    if: github.ref == 'refs/heads/main' && vars.TU_DEPLOY == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: ban-that
+    concurrency:
+      group: deploy-ban-that
+      cancel-in-progress: false
+    env:
+      VERCEL: npx --yes vercel@69.12.0
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+      DUONG_KIEM: "__DUONG_KIEM__"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Đủ khoá và biến
+        run: |
+          for v in VERCEL_TOKEN VERCEL_ORG_ID VERCEL_PROJECT_ID; do
+            [ -n "${!v}" ] || { echo "::error::Thiếu $v (Settings → Secrets and variables → Actions)"; exit 1; }
+          done
+      # Build trên máy Vercel (không dùng --prebuilt): biến loại Sensitive không kéo về máy GitHub được.
+      - name: Deploy bản chờ (chưa gắn tên miền)
+        id: cho
+        run: |
+          $VERCEL deploy --prod --skip-domain --yes --json --token "$VERCEL_TOKEN" > "$RUNNER_TEMP/deploy.json"
+          url=$(grep -oE 'https://[A-Za-z0-9.-]+\.vercel\.app' "$RUNNER_TEMP/deploy.json" | head -n 1 || true)
+          [ -n "$url" ] || { echo "::error::Không đọc được địa chỉ bản vừa deploy"; exit 1; }
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+      - name: Thử bản chờ
+        env:
+          URL: ${{ steps.cho.outputs.url }}
+        run: |
+          for _ in 1 2 3 4 5 6; do
+            ma=$($VERCEL curl "$DUONG_KIEM" --deployment "$URL" --yes --token "$VERCEL_TOKEN" -- -s -o /dev/null -m 20 -w '%{http_code}' | tail -n 1 || true)
+            echo "$DUONG_KIEM → $ma"
+            [ "$ma" = 200 ] && exit 0
+            sleep 5
+          done
+          echo "::error::Bản chờ không trả 200 ở $DUONG_KIEM. Tên miền vẫn trỏ bản cũ."
+          exit 1
+      - name: Chuyển tên miền sang bản mới
+        env:
+          URL: ${{ steps.cho.outputs.url }}
+        run: |
+          $VERCEL promote "$URL" --yes --token "$VERCEL_TOKEN"
+          echo "### Đã lên bản thật: $URL (\`${GITHUB_SHA::12}\`)" >> "$GITHUB_STEP_SUMMARY"

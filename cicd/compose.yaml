@@ -1,0 +1,13 @@
+# deploy.sh chép tệp này thành <thư mục ứng dụng>/ban/<thẻ>.yaml, nên đường dẫn tương đối tính từ ban/ (../.env là .env của ứng dụng).
+# THE và CONG do deploy.sh đưa vào.
+services:
+  web:
+    image: __ANH__:${THE:?}
+    env_file: ../.env
+    # Chỉ nghe trong máy; nginx/Caddy của máy chủ trỏ vào cổng này.
+    ports: ["127.0.0.1:${CONG:?}:3000"]
+    restart: unless-stopped
+    stop_grace_period: 30s
+    logging:
+      driver: json-file
+      options: { max-size: "20m", max-file: "5" }
