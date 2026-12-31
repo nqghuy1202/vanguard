@@ -24,6 +24,8 @@ Plugin Claude Code cho việc sửa code khi bạn prompt bình thường: **h�
 - `agents/soi.md`: reviewer chỉ đọc, AI gọi một lần ở cuối khi việc lớn hoặc rủi ro.
 - `agents/cicd.md`: cài CI/CD cho một thư mục dự án: push `main` là kiểm rồi lên bản thật (Vercel, Docker trên máy chủ riêng, Render). Gọi bằng câu thường: "setup CI/CD cho thư mục X". Agent chỉ viết tệp trong repo; push, đặt khoá và bật công tắc `TU_DEPLOY` chờ bạn cho phép.
 - `cicd/`: mẫu workflow, `deploy.sh` và `compose.yaml` mà agent trên điền vào dự án.
+- `agents/quay-huong-dan.md`: quay video hướng dẫn sử dụng một hệ thống web: tự thao tác trên trình duyệt, thêm bìa, khung rọi, phụ đề, giọng đọc VieNeu-TTS. Gọi bằng câu thường: "quay video hướng dẫn đăng bài cho hệ thống X". Bước ghi dữ liệu thật phải được người dùng cho phép.
+- `quay-huong-dan/`: bộ máy và kịch bản mẫu mà agent trên chép ra thư mục làm việc.
 
 Các luật là lời dặn, không phải khoá cứng: AI vẫn có thể bỏ sót. Điều gì bắt buộc tuyệt đối thì đặt vào hook của repo.
 

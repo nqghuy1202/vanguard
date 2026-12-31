@@ -1,0 +1,1 @@
+{ "name": "quay-huong-dan", "private": true, "version": "1.0.0", "description": "Quay video hướng dẫn sử dụng: tự thao tác trên trình duyệt, giọng đọc VieNeu-TTS, hiệu ứng, ảnh bìa", "dependencies": { "playwright-core": "^1.56.0" } }

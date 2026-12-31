@@ -1,6 +1,6 @@
 {
   "name": "vanguard",
-  "version": "0.6.0",
-  "description": "Hỏi cho rõ, chốt mục tiêu rồi làm: luật ngắn tự nạp đầu phiên, năm skill nạp khi cần, một reviewer chỉ đọc cho việc rủi ro và một agent cài CI/CD",
+  "version": "0.7.0",
+  "description": "Hỏi cho rõ, chốt mục tiêu rồi làm: luật ngắn tự nạp đầu phiên, năm skill nạp khi cần, một reviewer chỉ đọc cho việc rủi ro , một agent cài CI/CD và một agent quay video hướng dẫn",
   "author": { "name": "nqghuy1202" }
 }
